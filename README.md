@@ -1,6 +1,8 @@
 # system-design-04
 Learning system design fundamentals
 
+
+
 Here's the full breakdown as a working checklist, ordered by phase.
 
 | # | Phase | Guide | Summary | Importance | Difficulty | Time |
@@ -40,3 +42,26 @@ Here's the full breakdown as a working checklist, ordered by phase.
 Two notes on using this table:
 - **Items 10, 12, 17** (sharding, consistent hashing, unique ID generators) are the highest-leverage reads for your URL Shortener — do those before you write a line of that project's code.
 - After each phase, close the tab and sketch the relevant piece of your own capstone from memory before checking your work against the guide. That's what actually moves this from "read about" to "can design."
+
+
+
+
+I'd sequence it, mapped to what you're already building.
+
+**1. APIs & networking** — you're frontend-heavy in practice, so this phase is mostly filling backend-facing gaps.
+- *How does REST API work*, *Load Balancer vs API Gateway*, *Reverse Proxy vs API Gateway vs Load Balancer*, *8 Tips for Efficient API Design*, *Polling vs Webhooks* (SSE/WebSocket)
+
+**2. Databases & storage** — this directly feeds your Task Management API and URL Shortener + Analytics Engine capstones.
+- *CAP Theorem*, *What does ACID mean*, *Types of Databases* (SQL vs NoSQL), *A Crash Course on Database Sharding*, *Read Replica Pattern*, *Consistent Hashing Explained* — consistent hashing especially, it's the backbone of any URL shortener's key distribution.
+
+**3. Caching & performance** — again ties straight into the Analytics Engine.
+- *The Ultimate Redis 101*, *Top 5 Caching Strategies*, *Cache Eviction Policies*, *A Beginner's Guide to CDN*
+
+**4. Distributed systems** — this is where your Job Pipeline API and Stream Event Pipeline (RabbitMQ) live.
+- *Explaining 5 Unique ID Generators* (exactly the problem a URL shortener needs solved), *Types of Message Queues*, *8 Must-Know Scalability Strategies*, *Top 6 Cases to Apply Idempotency*, *Why Do We Need a Distributed Lock*
+
+**5. Security** — overlaps with the "security fundamentals" module in your cloud learning path.
+- *Sessions, Tokens, JWT, SSO, and OAuth Explained*, *JWT 101*, *OAuth 2.0 Flows*, *Storing Passwords Safely*
+
+**6. Case studies & interview prep** — apply everything above.
+- *How to Ace System Design Interviews*, *Designing a Chat Application*, *Design Gmail*, *How Will You Design the Stack Overflow Website*
